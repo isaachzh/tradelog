@@ -1,0 +1,84 @@
+@import "tailwindcss" source(none);
+/* Source paths are relative to src/index.css. */
+@source "./**/*.{tsx,ts}";
+@source "../index.html";
+
+@theme {
+  --color-chrome-400: #9ca3af;
+  --color-chrome-900: #171717;
+  --color-chrome-950: #0a0a0a;
+
+  --color-win: #10b981;
+  --color-loss: #ef4444;
+  --color-regret: #f59e0b;
+  --color-bull: #d4af37;
+  --color-neon: #39ff14;
+  --color-bear: #3c094d;
+
+  --font-header: "Plus Jakarta Sans", sans-serif;
+  --font-body: Inter, sans-serif;
+  --font-data: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-chrome-950);
+    color: white;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Hide scrollbars globally but keep scroll functionality */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe area padding for iPhone notch/home bar */
+  html {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* Dropdown popups: blend into the dark theme instead of native white.
+     ponytail: native <select> popups can't have rounded corners — swap a custom
+     dropdown component in if that's needed. */
+  select option {
+    background-color: #171717;
+    color: #ffffff;
+  }
+  select option:disabled {
+    color: #6b7280;
+  }
+}
+
+/* Desktop: full glassmorphism */
+@utility glass {
+  background-color: rgb(23 23 23 / 0.4);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgb(255 255 255 / 0.05);
+
+  /* Mobile: reduce blur dramatically for FPS */
+  @media (max-width: 768px) {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background-color: rgb(23 23 23 / 0.85);
+  }
+}
+
+@utility chrome-border {
+  border: 1px solid rgb(255 255 255 / 0.1);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+@utility text-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(to bottom, white, white, var(--color-chrome-400));
+}

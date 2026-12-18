@@ -1,0 +1,38 @@
+{
+  "name": "tradelog-local",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "test": "node --experimental-strip-types src/lib/tradeFeatures.test.mjs",
+    "postinstall": "node scripts/prepare-ocr.mjs",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "tailwind-merge": "^3.5.0",
+    "framer-motion": "^12.38.0",
+    "recharts": "^3.8.1",
+    "react-router-dom": "^7.13.2",
+    "react-dom": "^19.2.4",
+    "@tesseract.js-data/eng": "1.0.0",
+    "lucide-react": "^1.7.0",
+    "tesseract.js": "^5.1.1",
+    "react": "^19.2.4",
+    "clsx": "^2.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "@types/node": "^24.12.0",
+    "@tailwindcss/vite": "^4.2.2",
+    "tailwindcss": "^4.2.2",
+    "typescript": "~5.9.3",
+    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.2.14",
+    "vite": "^8.0.1"
+  }
+}

@@ -1,0 +1,19 @@
+node_modules/
+dist/
+public/ocr/
+*.tsbuildinfo
+.env
+.env.*
+*.log
+coverage/
+playwright-report/
+test-results/
+*.local
+.qa/
+
+# Private journal exports and personal screenshots
+*.csv
+*.tsv
+/screenshots/
+/exports/
+/data/
