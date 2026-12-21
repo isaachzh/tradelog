@@ -13,6 +13,7 @@ test-results/
 
 # Private journal exports and personal screenshots
 *.csv
+!/examples/xauusd-historical.csv
 *.tsv
 /screenshots/
 /exports/

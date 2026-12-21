@@ -232,8 +232,8 @@ export default function Performance() {
               <p className="font-data text-2xl font-bold text-white">{metrics.profitFactor.toFixed(2)}</p>
             </div>
             <div className="glass p-6 rounded-2xl chrome-border">
-              <div className="flex items-start justify-between mb-4"><h3 className="font-data text-xs uppercase tracking-widest text-chrome-400">Peak Matrix Drawdown</h3><TrendingDown className="w-5 h-5 text-loss" /></div>
-              <p className="font-data text-2xl font-bold text-white">-${metrics.currentDrawdown.toFixed(2)}</p>
+              <div className="flex items-start justify-between mb-4"><h3 className="font-data text-xs uppercase tracking-widest text-chrome-400">Current Matrix Drawdown</h3><TrendingDown className="w-5 h-5 text-loss" /></div>
+              <p className="font-data text-2xl font-bold text-white">{metrics.currentDrawdown === 0 ? '$0.00' : `-$${metrics.currentDrawdown.toFixed(2)}`}</p>
             </div>
           </div>
 

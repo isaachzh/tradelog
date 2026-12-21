@@ -1,8 +1,44 @@
 # TradeLog Local
 
-TradeLog is a browser-based trading journal for recording and reviewing trades. Its built-in OCR (optical character recognition) reads supported chart screenshots and fills in execution details for you to review. The dashboard tracks performance over time, compares exit strategies and shows daily results in a calendar. Your journal starts empty and is stored on your device.
+**Turn a chart screenshot into a trade journal you can actually review and learn from.**
 
-![A fictional TradeLog execution with its chart and recorded fields](docs/fictional-execution.png)
+TradeLog is a local browser-based trading journal for traders and strategy testers who want more than a spreadsheet of wins and losses. Save an execution with its chart, entry time, direction, setup, outcome and notes; then review the same records across calendar, statistics and portfolio views. Your journal starts empty, stays on your device, and does not connect to a brokerage.
+
+[Try screenshot OCR](#try-screenshot-ocr) · [Get started](#getting-started) · [Back up your journal](#save-and-back-up-your-journal)
+
+## Screenshot OCR: from chart to journal
+
+Capture a supported XAUUSD chart and paste it into **Log Execution**, or upload an image file. TradeLog processes it locally with Tesseract OCR, using visible marker labels and chart layout cues to identify supported details. The extracted values remain editable before you save.
+
+![TradeLog execution form showing the historical XAUUSD candlestick chart with a red marker and the OCR-filled entry date 04/03/22 and entry time 02:00](docs/ocr-chart-preview.png)
+
+*Actual TradeLog UI and successful OCR result. The chart uses real historical hourly XAU/USD candles from 3–4 March 2022; the red marker is an added annotation for the OCR demonstration. The dataset does not document its timezone; the app's displayed local timezone is illustrative. Other journal fields and results are fictional examples, not evidence of a real execution.*
+
+The demonstrated SNR workflow reads the exact rightmost red marker timestamp. The OCR pipeline supports other fields and layouts when the required labels and position cues are visible; unclear values must be reviewed manually. No external OCR API or account is needed.
+
+### Review the chart with the original journal entry
+
+Open a saved execution to inspect its screenshot alongside its recorded outcome, direction, timeframe, risk/reward and notes. Filter executions to focus on specific setups or conditions, and edit entries as your review develops.
+
+![Saved execution detail with the historical chart and fictional journal metrics](docs/historical-execution.png)
+
+### Compare outcomes instead of relying on individual trades
+
+The **Analytics Matrix** filters recorded executions by instrument, grade, trend and setup category, then recalculates the performance metrics for the selected group. For XAUUSD SNR, the risk/reward comparison shows how different fixed exit targets would have affected that journal under the supported assumptions.
+
+![Analytics Matrix showing filters, calculated metrics and risk/reward scenario comparison for a fictional sample journal](docs/analytics-example.png)
+
+*Actual app view using 16 fictional example trades. The returns and risk/reward comparisons are illustrative, not actual trading results or forecasts.*
+
+### See daily and weekly performance at a glance
+
+The **P&L Calendar** groups the recorded executions by trading day, with daily and weekly totals. Click a day to review its individual trades.
+
+![P&L Calendar with daily and weekly totals calculated from the same fictional journal](docs/calendar-example.png)
+
+Use separate local portfolios to keep strategies or research sessions apart. Customise labels, filter executions and import or export journal entries as CSV. The **Global Overview** summarizes results across the saved portfolios.
+
+The dashboard calculates results from the entries and settings you provide. It is a review tool, not a trading signal or live execution platform.
 
 ## Getting started
 
@@ -30,9 +66,9 @@ The dashboard and OCR can run offline after setup. Keep the terminal running whi
 
 ## Try screenshot OCR
 
-1. Find `fictional-chart.png` in the project's `examples` folder, or download the [example chart](examples/fictional-chart.png). Its red marker reads **18 March 2025 at 09:30**.
+1. Find `xauusd-historical.png` in the project's `examples` folder, or download the [historical chart](examples/xauusd-historical.png). Its added red marker reads **4 March 2022 at 02:00**. The provided [source data and attribution](examples/HISTORICAL-DATA.md) explain the candle data and annotation.
 2. In the default **Local Journal** portfolio, select **Log Execution**. Click **Choose or drop a screenshot** and select the example image. The OCR scan runs in your browser and fills supported fields such as the entry date and time.
-3. Check that the date and time match the chart. For this fictional example, choose **Long** for Type, **Bull** for Trend, **Win** for Outcome, **Breakout Pullback** for Confirmation and **2R** for Max RR Reached. These are example trade details. In your own journal, enter the actual values from your trade.
+3. Check that the date and time match the chart. For this example, choose **Long** for Type, **Bull** for Trend, **Win** for Outcome, **SBR** for Confirmation and **1R** for Max RR Reached. The historical dataset does not specify a timezone; treat the displayed timestamp as the source's clock time. These are example trade details. In your own journal, enter the actual values from your trade.
 4. Select **Log Execution** at the bottom of the form to save. Open **Executions** to review or edit the trade, then visit **Performance** or **Calendar** to see how it affects the journal.
 
 If OCR cannot read a marker, it flags the field for you to correct. You can also log a trade by filling in the form manually.
@@ -40,13 +76,6 @@ If OCR cannot read a marker, it flags the field for you to correct. You can also
 **Paste a Windows snip.** Press **Win+Shift+S**, select the chart area, then return to the open **Log Execution** form and press **Ctrl+V**. A pasted image uses the same OCR scan as a file upload.
 
 Supported files are PNG, JPEG and WebP up to 10 MB and 16 megapixels. Screenshot OCR is designed for supported XAUUSD chart layouts with visible chart markers. Other layouts may need manual entry.
-
-| Area | What it does |
-| --- | --- |
-| **Executions** | Log, edit, filter and bulk import trades. Open a trade to inspect its local screenshot preview. |
-| **Overview and Performance** | Review equity, outcomes and statistics, and compare supported exit scenarios in the journal. |
-| **Calendar** | Review daily P&L and drill into executions. |
-| **Settings** | Manage separate local portfolios and labels, and export trades as CSV. |
 
 ## Save and back up your journal
 
