@@ -40,6 +40,18 @@ Use separate local portfolios to keep strategies or research sessions apart. Cus
 
 The dashboard calculates results from the entries and settings you provide. It is a review tool, not a trading signal or live execution platform.
 
+## Engineering highlights
+
+**Stack:** React · TypeScript · Tesseract.js · Vite · browser-local storage
+
+| Challenge | Implementation |
+| --- | --- |
+| Converting a screenshot into structured data | Local OCR combines text recognition with marker colour and position; a cropped second pass handles difficult labels. Unreadable timestamps are flagged for review. |
+| Making performance comparisons consistent | A shared calculation layer derives results from recorded executions and strategy settings, supporting filtered risk/reward comparisons without altering the original trades. |
+| Avoiding external dependencies during review | OCR model files and the journal run locally after installation; the included historical chart makes extraction reproducible without a trading account. |
+
+The verified example reads **04/03/22 02:00** from the historical chart. Parsing and calculation tests and a real browser OCR run passed; the sample journal outcomes are fictional.
+
 ## Getting started
 
 You need [Node.js](https://nodejs.org/) 22.13 or newer and an internet connection for the first setup. Node.js includes npm, which installs the app's dependencies.
